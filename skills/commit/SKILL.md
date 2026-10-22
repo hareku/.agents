@@ -74,8 +74,8 @@ After the commit succeeds, perform these steps only when `--push` is enabled:
    current branch name. Ask for the missing destination only when it cannot be inferred unambiguously;
    stop and explain if there is no usable remote or the checkout is detached.
 2. Refresh the destination branch's remote state if it exists and inspect the outgoing commits,
-   including any pre-existing local commits. If pushing would publish unrelated commits not clearly
-   covered by the request, clarify the scope before pushing.
+   including any pre-existing local commits. Enabling `--push` authorizes pushing those commits too,
+   unless the user explicitly restricts the push scope.
 3. Run a normal push with an explicit remote and `HEAD:refs/heads/<destination-branch>` refspec so
    only the intended branch is pushed. Set the upstream with `--set-upstream` when the current branch
    has none. Do not force-push, push tags or other branches, or bypass hooks.
