@@ -1,9 +1,13 @@
 ---
 name: playwright
-description: Operate websites and verify browser behavior with Playwright MCP through the existing Windows Chrome profile from WSL2. Use for browser automation, UI checks, and browser-based data acquisition; not for creating or running a project's Playwright test suite.
+description: Operate Windows Chrome from WSL2 via Playwright MCP only when the user requests a live browser or the task requires its rendered UI, interactions, or existing session. Use search, HTTP, APIs, or local tools when sufficient, and project tooling for Playwright tests.
 ---
 
 # Playwright
+
+実ブラウザーでの作業を指定されたとき、または実際の描画結果、クリック後の挙動、ログイン済みのタブでしか読めない内容などが依頼の達成に必要なときだけ使う。
+通常の調査や URL の内容確認は、Web 検索、HTTP、API、CLI、手元のファイルで足りればそこで完了する。
+プロジェクトの Playwright テストの作成・実行には、そのプロジェクトのテスト環境を使う。
 
 WSL2 から Windows 側の Google Chrome を操作する。設定済みの `playwright` MCP を優先し、
 ネイティブツールが利用できないセッションでは同梱ランチャーの gateway モードを使う。
